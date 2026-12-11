@@ -1,24 +1,28 @@
 import { EnvVarWarning } from "@/components/env-var-warning";
-import { AuthButton } from "@/components/auth-button";
+import { Logo } from "@/components/logo";
 import { hasEnvVars } from "@/lib/utils";
 import Link from "next/link";
-import { Suspense } from "react";
 
 export function SiteHeader() {
   return (
-    <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-      <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-        <Link href="/" className="font-semibold">
-          TXIRBIL <span className="text-muted-foreground">Planta 4.0</span>
+    <header className="w-full border-b border-border bg-background/90 backdrop-blur">
+      <nav
+        aria-label="Navegación principal"
+        className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+      >
+        <Link href="/" aria-label="TXIRBIL Planta 4.0, inicio">
+          <Logo className="h-10 w-auto" />
         </Link>
-        {!hasEnvVars ? (
-          <EnvVarWarning />
-        ) : (
-          <Suspense>
-            <AuthButton />
-          </Suspense>
-        )}
-      </div>
-    </nav>
+        <div className="flex items-center gap-3">
+          {!hasEnvVars && <EnvVarWarning />}
+          <Link
+            href="/auth/login"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 dark:text-slate-950"
+          >
+            Acceso a planta
+          </Link>
+        </div>
+      </nav>
+    </header>
   );
 }

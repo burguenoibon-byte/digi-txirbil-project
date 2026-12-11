@@ -12,6 +12,13 @@ export default {
   theme: {
     extend: {
       colors: {
+        brand: {
+          primary: "hsl(var(--brand-primary))",
+          secondary: "hsl(var(--brand-secondary))",
+          accent: "hsl(var(--brand-accent))",
+          background: "hsl(var(--brand-background))",
+          foreground: "hsl(var(--brand-foreground))",
+        },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

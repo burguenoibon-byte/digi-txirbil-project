@@ -9,8 +9,13 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "TXIRBIL Planta 4.0",
-  description: "Plataforma de gestión de planta de TXIRBIL Mecanizados S.L.",
+  applicationName: "TXIRBIL Planta 4.0",
+  title: {
+    default: "TXIRBIL Planta 4.0",
+    template: "%s | TXIRBIL Planta 4.0",
+  },
+  description:
+    "Plataforma de gestión de producción, calidad y mantenimiento de TXIRBIL Mecanizados.",
 };
 
 const geistSans = Geist({

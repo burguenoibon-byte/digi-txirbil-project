@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
 import { Suspense } from "react";
 
 async function ErrorContent({
@@ -12,11 +13,12 @@ async function ErrorContent({
     <>
       {params?.error ? (
         <p className="text-sm text-muted-foreground">
-          Code error: {params.error}
+          No se pudo confirmar el correo. Comprueba que el enlace no haya
+          caducado y vuelve a intentarlo.
         </p>
       ) : (
         <p className="text-sm text-muted-foreground">
-          An unspecified error occurred.
+          Se ha producido un error. Inténtalo de nuevo más tarde.
         </p>
       )}
     </>
@@ -35,13 +37,19 @@ export default function Page({
           <Card>
             <CardHeader>
               <CardTitle className="text-2xl">
-                Sorry, something went wrong.
+                No se pudo completar la solicitud
               </CardTitle>
             </CardHeader>
             <CardContent>
               <Suspense>
                 <ErrorContent searchParams={searchParams} />
               </Suspense>
+              <Link
+                href="/auth/login"
+                className="mt-4 inline-block text-sm underline underline-offset-4"
+              >
+                Volver a iniciar sesión
+              </Link>
             </CardContent>
           </Card>
         </div>
